@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>System Design Labs · Message delivery</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <b>HK / SYSTEM DESIGN LABS</b
+    ><a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >Build Room ↗</a
+    >
+  </header>
+  <div class="row">
+    <h1>Did it arrive<span> twice?</span></h1>
+    <button id="link" aria-pressed="false">Reconnect Noor</button>
+  </div>
+  <p>
+    Send from Asha while Noor is offline. Reconnect, then replay the same
+    packets. Compare the delivery count with the number of attempts.
+  </p>
+  <main>
+    <section>
+      <div class="row">
+        <h2>Asha</h2>
+        <small>● ONLINE</small>
+      </div>
+      <ul aria-label="Asha's messages" id="a"></ul>
+      <form id="asha">
+        <input
+          aria-label="Asha's message"
+          autocomplete="off"
+          value="Can you see this?"
+          required
+          maxlength="180"
+        /><button>Send ↑</button>
+      </form>
+    </section>
+    <article>
+      <div class="row">
+        <h2>Noor</h2>
+        <small id="state"></small>
+      </div>
+      <ul aria-label="Noor's messages" id="b"></ul>
+      <form id="noor">
+        <input
+          aria-label="Noor's message"
+          autocomplete="off"
+          placeholder="Reply here"
+          required
+          maxlength="180"
+        /><button>Send ↑</button>
+      </form>
+    </article>
+  </main>
+  <section class="trace">
+    <div class="row">
+      <h2>Delivery log</h2>
+      <div class="actions row">
+        <button id="replay">Replay all</button><button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="row">
+      <output id="stats"></output
+      ><label><input type="checkbox" id="drop" />Drop the next receipt</label>
+    </div>
+    <p role="status" id="note"></p>
+    <div id="events"></div>
+    <p id="summary"></p>
+    <div id="timeline"></div>
+    <p>
+      <small
+        >Local simulation · queue time follows your clock. The other three
+        stages use fixed sample timings. Green marks the slowest stage.</small
+      >
+    </p>
+  </section>
+  <footer>
+    Himanshu Kumar <a href="https://github.com/codewithimanshu">GitHub</a
+    ><a href="https://www.linkedin.com/in/codewithimanshu">LinkedIn</a
+    ><a href="https://instagram.com/codewithimanshu">Instagram</a>
+  </footer>
+  <script src="network.js"></script>
+</html>

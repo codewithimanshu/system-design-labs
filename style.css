@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #242440;
+  --accent: #c8f877;
+  --paper: #f2f1f8;
+  --panel: #fffef9;
+  --line: #17332e25;
+}
+body {
+  margin: auto;
+  max-width: 1270px;
+  padding: 24px clamp(15px, 4vw, 70px);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+}
+a {
+  color: inherit;
+}
+header,
+footer,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+footer,
+small,
+.tag,
+output {
+  font:
+    13px/1.45 ui-monospace,
+    monospace;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+footer {
+  padding: 26px 0 12px;
+  justify-content: start;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  margin-top: 38px;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.068em;
+  font-weight: 650;
+}
+h1 span {
+  color: #6257c4;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+p {
+  margin: 12px 0 18px;
+  max-width: 65ch;
+}
+small {
+  display: block;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+section,
+article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 30px);
+  min-width: 0;
+}
+article {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  background: transparent;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: 600;
+}
+button {
+  background: var(--ink);
+  color: var(--paper);
+}
+button:hover {
+  filter: brightness(1.16);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #dd6000;
+  outline-offset: 2px;
+}
+input {
+  font-variant-numeric: tabular-nums;
+}
+#link {
+  background: #c8f877;
+  color: var(--ink);
+}
+#link[aria-pressed="false"] {
+  background: #ffca9a;
+}
+header + div {
+  align-items: baseline;
+}
+form {
+  display: flex;
+  gap: 9px;
+}
+input {
+  flex: 1;
+  border-color: #9998;
+  width: 60%;
+}
+article button {
+  background: #c8f877;
+  color: var(--ink);
+}
+article input::placeholder {
+  color: #fffa;
+}
+ul {
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0 6px 0 0;
+  gap: 10px;
+}
+li {
+  background: #e6e4f6;
+  border-radius: 16px 16px 16px 2px;
+  max-width: 85%;
+  align-self: start;
+  padding: 9px 14px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+li.mine {
+  background: #c8f877;
+  align-self: end;
+  border-radius: 16px 16px 2px 16px;
+}
+li small {
+  font-size: 11px;
+  margin-top: 5px;
+}
+.trace {
+  margin-top: 14px;
+}
+#events {
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+#events button {
+  background: #efeff9;
+  color: var(--ink);
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#events button[aria-pressed="true"] {
+  background: #504897;
+  color: white;
+}
+#timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#timeline div {
+  background: #f4f1f9;
+  padding: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#timeline div.slow {
+  background: #c8f877;
+}
+#timeline b {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+}
+#stats {
+  margin-top: 14px;
+}
+.actions button:last-child {
+  background: transparent;
+  color: var(--ink);
+}
+label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+label input {
+  width: 22px;
+  flex: none;
+  accent-color: #504897;
+}
+@media (max-width: 770px) {
+  main,
+  #timeline {
+    grid-template-columns: 1fr;
+  }
+  #timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  h1 {
+    margin-top: 26px;
+  }
+  header {
+    font-size: 11px;
+  }
+  button {
+    font-size: 14px;
+  }
+  ul {
+    height: 162px;
+  }
+}

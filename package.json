@@ -1,0 +1,10 @@
+{
+  "name": "system-design-labs",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
